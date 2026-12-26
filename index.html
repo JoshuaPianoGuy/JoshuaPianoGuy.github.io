@@ -3,384 +3,549 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joshua Diegaardt | BSc Honours Computer Science</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css"> 
+    <title>Joshua Diegaardt // save file</title>
+    <meta name="description" content="Joshua Diegaardt — BSc (Hons) Computer Science, University of Cape Town. ML, ALife research, cryptography and systems.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=VT323&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Joshua Diegaardt</h1>
-        <p>BSc Honours Computer Science Student<br>University of Cape Town</p>
-        <div class="contact-links">
-            <a href="mailto:joshuadiegaardt70@gmail.com">
-                <i class="fa-solid fa-envelope"></i> Email
-            </a>
-            <a href="https://github.com/JoshuaPianoGuy" target="_blank">
-                <i class="fa-brands fa-github"></i> GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/joshua-diegaardt-3092b9301/" target="_blank">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-            </a>
+    <!-- ============ BOOT SCREEN ============ -->
+    <div id="boot" role="dialog" aria-label="Start screen">
+        <div class="boot-inner">
+            <p class="boot-small">JD ENTERTAINMENT SYSTEM&trade;</p>
+            <h1 class="boot-title">JOSHUA<span>.EXE</span></h1>
+            <pre class="boot-log" id="bootLog" aria-hidden="true"></pre>
+            <button class="press-start" id="pressStart">&#9654; PRESS START</button>
+            <p class="boot-hint">any key / click to continue &middot; esc to skip</p>
         </div>
+    </div>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>&#10022; HONOURS: <i>Lifting the Landscape</i>, how within-lifetime learning affects evolution</span>
+            <span>&#10022; tutored CSC3002F, CSC3003S, CSC3044S, INF2009F &amp; INF2011S</span>
+            <span>&#10022; ex-winter intern @ Electrum</span>
+            <span>&#10022; HONOURS: <i>Lifting the Landscape</i>, how within-lifetime learning affects evolution</span>
+            <span>&#10022; tutored CSC3002F, CSC3003S, CSC3044S, INF2009F &amp; INF2011S</span>
+            <span>&#10022; ex-winter intern @ Electrum</span>
+        </div>
+    </div>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero" id="top">
+        <canvas id="heroSim" class="hero-sim" aria-hidden="true"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <span class="sparkle s1" aria-hidden="true">&#10022;</span>
+        <span class="sparkle s2" aria-hidden="true">&#10023;</span>
+        <span class="sparkle s3" aria-hidden="true">&#10022;</span>
+
+        <div class="hero-inner">
+            <div class="hero-card">
+                <div class="avatar-wrap">
+                    <canvas class="sprite avatar" data-sprite="avatar" data-scale="9" aria-label="Pixel art avatar"></canvas>
+                    <span class="p1-tag">P1</span>
+                </div>
+                <div class="hero-text">
+                    <p class="kicker">&#9656; PLAYER ONE HAS ENTERED</p>
+                    <h1 class="chrome glitch" data-text="JOSHUA DIEGAARDT">JOSHUA DIEGAARDT</h1>
+                    <ul class="degrees" aria-label="Degrees">
+                        <li class="deg deg-now">
+                            <span class="deg-tag">HONS &middot; 2026</span>
+                            <span class="deg-name">BSc (Hons) Computer Science <small>first class (with distinction)</small></span>
+                        </li>
+                        <li class="deg deg-done">
+                            <span class="deg-tag">BSc &middot; 2023&ndash;25</span>
+                            <span class="deg-name">Computer Science &amp; Business Computing <small>with distinction</small></span>
+                        </li>
+                    </ul>
+                    <p class="deg-uni">University of Cape Town</p>
+                    <p class="hero-class"><span>CLASS</span> Researcher / Tutor / Builder &nbsp; <span>REGION</span> Cape Town, ZA</p>
+
+                    <div class="hud">
+                        <div class="hud-stat"><b data-count="quests">0</b><small>quests logged</small></div>
+                        <div class="hud-stat"><b data-count="saves">0</b><small>save points</small></div>
+                        <div class="hud-stat"><b data-count="achievements">0</b><small>achievements</small></div>
+                    </div>
+
+                    <div class="contact-links">
+                        <a href="mailto:joshuadiegaardt70@gmail.com" class="btn"><canvas class="sprite" data-sprite="mail" data-scale="2" aria-hidden="true"></canvas>Email</a>
+                        <a href="https://github.com/JoshuaPianoGuy" target="_blank" rel="noopener" class="btn"><canvas class="sprite" data-sprite="floppy" data-scale="2" aria-hidden="true"></canvas>GitHub</a>
+                        <a href="https://www.linkedin.com/in/joshua-diegaardt-3092b9301/" target="_blank" rel="noopener" class="btn"><canvas class="sprite" data-sprite="link" data-scale="2" aria-hidden="true"></canvas>LinkedIn</a>
+                        <a href="https://projects.cs.uct.ac.za/honsproj/cgi-bin/view/2026/diegaardt_mackay_rigby.zip/joshua.html" target="_blank" rel="noopener" class="btn"><canvas class="sprite" data-sprite="potion" data-scale="2" aria-hidden="true"></canvas>Honours</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="#about" class="scroll-cue" aria-label="Scroll to content">&#9660; scroll &#9660;</a>
     </header>
 
-    <nav>
+    <!-- ============ MENU ============ -->
+    <nav class="menu" aria-label="Main">
         <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
+            <li><a href="#about">Character</a></li>
+            <li><a href="#quests">Quests</a></li>
+            <li><a href="#pressing">Poster Maker</a></li>
+            <li><a href="#arms-race">Chess Engines</a></li>
+            <li><a href="#lab">The Lab</a></li>
+            <li><a href="#inventory">Inventory</a></li>
+            <li><a href="#saves">Save Points</a></li>
         </ul>
     </nav>
 
-    <div class="container">
-        <section id="about">
-            <h2>About Me</h2>
-            <div class="about-grid">
-                <div class="about-card">
-                    <h3>Qualifications</h3>
-                    <ul>
-                        <li>BSc in Computer Science and Business Computing (Honours in progress)</li>
+    <main class="container">
+
+        <!-- ============ 01 CHARACTER ============ -->
+        <section id="about" class="section">
+            <div class="section-head">
+                <span class="track-no">01</span>
+                <h2 class="chrome">Character Select</h2>
+                <span class="track-sub">a.k.a. about me</span>
+            </div>
+
+            <div class="char-grid">
+                <article class="panel bio">
+                    <h3 class="panel-title">/// bio.txt</h3>
+                    <p>I finished my both my BSc (Hons) in Computer Science with a first-class pass (with distinction) and my undergrad BSc in Business Computing & Computer Science with distinction in both majors and the overall degree at UCT. I work across software development, machine learning, computational research and cybersecurity. My Honours project, <em>Lifting the Landscape</em>, asks how within-lifetime learning affects evolution in an artificial-life environment, using neuro-evolution and reinforcement learning inside Life Engine.</p>
+                    <p>I like going bit-level: cryptographic protocols, network security and the systems underneath them. I'm also into where tech meets business, which is why half my degree was Business Computing.</p>
+                    <p class="offclock">Off the clock: reading, photography, loud guitars. MCR, The Strokes, Fontaines D.C., The Cure, The Smiths, Gorillaz and Arctic Monkeys on rotation.</p>
+                </article>
+
+                <article class="panel">
+                    <h3 class="panel-title">/// class build</h3>
+                    <ul class="build-list">
+                        <li><span class="dot d-green"></span>ML &amp; NLP <small>fine-tuning, transformers</small></li>
+                        <li><span class="dot d-cyan"></span>ALife research <small>neuro-evolution, reinforcement learning</small></li>
+                        <li><span class="dot d-red"></span>Crypto &amp; security <small>protocols, WireGuard, TLS, PKI</small></li>
+                        <li><span class="dot d-pink"></span>Systems &amp; networks <small>TCP, concurrency, backend</small></li>
+                        <li><span class="dot d-bone"></span>Business &amp; IS <small>process redesign, enterprise resource planning, business intelligence</small></li>
                     </ul>
-                </div>
-                <div class="about-card">
-                    <h3>Academic Achievements</h3>
-                    <ul>
-                        <li>Graduated with Distinctions in Computer Science & Business Computing</li>
-                        <li>Graduated with Distinction in Degree</li>
-                        <li>Dean's Merit List 2025</li>
-                        <li>Dean's Merit List 2024</li>
-                        <li>Top Science Faculty Achiever at Rochester House (UCT Residence) 2023</li>
-                        <li>Certificate of Merit in CSC2001F</li>
+                    <h3 class="panel-title mt">/// party role</h3>
+                    <ul class="plain">
+                        <li>Senior Mentor, Rochester House (2024)</li>
+                        <li>Team Leader, INF3011F IT Project Management</li>
+                        <li>CS &amp; IS tutor at UCT, 2024&ndash;2026</li>
                     </ul>
-                </div>
-                <div class="about-card">
-                    <h3>Research & Interests</h3>
-                    <p>I have growing interests in cybersecurity, computational research and machine learning, with hands-on experience in NLP research, including fine-tuning large language models for Afrikaans compound segmentation. I am also passionate about the intersection of technology and business.</p>
-                </div>
-                <div class="about-card">
-                    <h3>Leadership & Mentorship</h3>
-                    <ul>
-                        <li>Senior Mentor (2024)</li>
-                        <li>Team Leader for INF3011F IT Project Management</li>
-                        <li>Tutor for Computer Science and Information Systems courses at UCT</li>
+                </article>
+
+                <article class="panel achievements">
+                    <h3 class="panel-title">/// achievements unlocked</h3>
+                    <ul class="ach-list">
+                        <li class="ach"><span class="ach-icon">&#9813;</span><div><b>First Class Honours</b><small>BSc (Hons) CS (with distinction), 2026</small></div></li>
+                        <li class="ach"><span class="ach-icon">&#9876;</span><div><b>Class Award</b><small>Network Security 2026: highest mark in the class</small></div></li>
+                        <li class="ach"><span class="ach-icon">&#9733;</span><div><b>Distinction</b><small>BSc: both majors &amp; overall degree</small></div></li>
+                        <li class="ach"><span class="ach-icon">&#9819;</span><div><b>Dean's Merit List</b><small>2024 &middot; 2025</small></div></li>
+                        <li class="ach"><span class="ach-icon">&#9672;</span><div><b>UCT Plus Gold</b><small>residence mentorship, 2024</small></div></li>
+                        <li class="ach"><span class="ach-icon">&#9650;</span><div><b>Top Achiever</b><small>Science Faculty, Rochester House 2023</small></div></li>
+                        <li class="ach"><span class="ach-icon">&#10070;</span><div><b>Certificate of Merit</b><small>CSC2001F</small></div></li>
                     </ul>
-                </div>
+                </article>
             </div>
         </section>
 
-        <section id="projects">
-            <h2>Featured Technical Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>NLP Research: Afrikaans Compound Segmentation</h3>
-                        <p>Research project exploring natural language processing for the Afrikaans language.</p>
-                        <ul>
-                            <li>Fine-tuned large language models (Afro-XLMR and XLMR) for compound boundary prediction</li>
-                            <li>Compared pre-trained language model results with traditional hyphenation algorithms</li>
-                            <li>Utilized PyTorch, Hugging Face Transformers, pandas, and numpy</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">PyTorch</span>
-                            <span class="tag">Hugging Face</span>
-                            <span class="tag">Natural Language Processing</span>
-                            <span class="tag">Machine Learning</span>
-                        </div>
-                        <a href="https://github.com/JoshuaPianoGuy/NLP-Reseach--Afrikaans-Compound-Segmentation" target="_blank" class="github-link">→ View on GitHub</a>
-                    </div>
-                </div>
+        <!-- ============ 02 QUESTS ============ -->
+        <section id="quests" class="section">
+            <div class="section-head">
+                <span class="track-no">02</span>
+                <h2 class="chrome">Quest Log</h2>
+                <span class="track-sub">technical projects, pressed on wax</span>
+            </div>
 
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Hotel Booking System</h3>
-                        <p>Full-stack booking system implementing three-tier application architecture.</p>
-                        <ul>
-                            <li>Built complete booking system handling presentation, business, and data layers</li>
-                            <li>Focused on backend logic for bookings and report generation</li>
-                            <li>Implemented email notification functionality</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">C#</span>
-                            <span class="tag">Full-Stack</span>
-                            <span class="tag">Backend</span>
-                            <span class="tag">SQL</span>
-                            <span class="tag">Email Integration</span>
+            <div class="sleeve-grid">
+                <article class="sleeve-card quest feature">
+                    <div class="sleeve"><canvas data-sleeve="landscape" data-title="LIFTING THE LANDSCAPE" data-seed="7"></canvas><span class="vinyl" aria-hidden="true"></span></div>
+                    <div class="sleeve-body">
+                        <p class="quest-meta"><span class="badge b-main">MAIN QUEST</span> Honours research &middot; UCT 2026</p>
+                        <h3>Lifting the Landscape: How Within-Lifetime Learning Affects Evolution in an ALife Environment</h3>
+                        <ol class="tracks">
+                            <li>Does reinforcement learning during an organism's lifetime help a population become viable, and does it speed up genetic assimilation (the Baldwin effect)?</li>
+                            <li>600 runs &times; 1,000 generations in a modified Life Engine: evolution only vs evolution + REINFORCE vs pure RL, with and without 60 roaming predators</li>
+                            <li>Small MLP brains (7,814 weights), analysed with Kaplan&ndash;Meier survival curves, log-rank tests and fitness-landscape slices</li>
+                        </ol>
+                        <div class="results">
+                            <div><b>51</b><small>median gens to viability with learning (vs 405 evolution-only, under predation)</small></div>
+                            <div><b>0/100</b><small>learning runs that never became viable (vs 10/100 evolution-only)</small></div>
+                            <div><b>~7.9&times;</b><small>faster to sustained viability in the hard environment</small></div>
                         </div>
-                        <p class="github-link" style="cursor: default;">Private repository (available upon request)</p>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Peer-to-Peer File Transfer Application</h3>
-                        <p>Robust file transfer system with focus on reliability and data integrity.</p>
-                        <ul>
-                            <li>Handled backend file transfer functionality</li>
-                            <li>Implemented binary file chunking, verification, and reassembly</li>
-                            <li>Used TCP connections for reliable file transfer</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Networking</span>
-                            <span class="tag">TCP/IP</span>
-                            <span class="tag">File Systems</span>
-                            <span class="tag">Backend</span>
+                        <p class="takeaway">Learning helps most where the landscape is difficult, and it speeds up genetic assimilation.</p>
+                        <div class="tags"><span>JavaScript</span><span>REINFORCE</span><span>Neuro-evolution</span><span>ALife</span><span>Survival analysis</span></div>
+                        <div class="quest-links">
+                            <a class="quest-link" href="https://projects.cs.uct.ac.za/honsproj/cgi-bin/view/2026/diegaardt_mackay_rigby.zip/joshua.html" target="_blank" rel="noopener">&#9654; project site</a>
+                            <a class="quest-link" href="https://projects.cs.uct.ac.za/honsproj/cgi-bin/view/2026/diegaardt_mackay_rigby.zip/assets/papers/Diegaardt_Lifting-the-Landscape.pdf" target="_blank" rel="noopener">&#9654; paper (pdf)</a>
+                            <a class="quest-link" href="https://projects.cs.uct.ac.za/honsproj/cgi-bin/view/2026/diegaardt_mackay_rigby.zip/code/Diegaardt_LifeEngine_Learning_DGRJOS001.zip" target="_blank" rel="noopener">&#9654; source (zip)</a>
                         </div>
-                        <p class="github-link" style="cursor: default;">Private repository (available upon request)</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Extended Dijkstra's Algorithm</h3>
-                        <p>Modified shortest path algorithm for real-world taxi service applications.</p>
-                        <ul>
-                            <li>Implemented shortest path algorithm with additional real-world parameters</li>
-                            <li>Adapted algorithm for taxi service use case</li>
-                            <li>Incorporated road blockage considerations</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">Java</span>
-                            <span class="tag">Graph Algorithms</span>
-                            <span class="tag">Graph Data Structures</span>
-                            <span class="tag">Graph Theory</span>
-                            <span class="tag">Optimisation</span>
-                        </div>
-                        <p class="github-link" style="cursor: default;">Private repository (available upon request)</p>
+                <article class="sleeve-card quest">
+                    <div class="sleeve"><canvas data-sleeve="parade" data-title="HANDSHAKE" data-seed="3"></canvas><span class="vinyl" aria-hidden="true"></span></div>
+                    <div class="sleeve-body">
+                        <p class="quest-meta"><span class="badge b-red">BOSS FIGHT</span> Network Security project</p>
+                        <h3>WireGuard Encrypted Chat</h3>
+                        <ol class="tracks">
+                            <li>Built a WireGuard-style encrypted messaging protocol</li>
+                            <li>Supports both private and group chat over encrypted sessions</li>
+                            <li>Terminal UI client built with Textual</li>
+                        </ol>
+                        <div class="tags"><span>Python</span><span>WireGuard</span><span>Cryptography</span><span>Textual</span></div>
+                        <span class="quest-link muted">private repo &middot; available on request</span>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-content">
+                <article class="sleeve-card quest">
+                    <div class="sleeve"><canvas data-sleeve="cure" data-title="saamgestelde woorde" data-seed="11"></canvas><span class="vinyl" aria-hidden="true"></span></div>
+                    <div class="sleeve-body">
+                        <p class="quest-meta"><span class="badge b-cyan">RESEARCH</span> Undergraduate NLP project</p>
+                        <h3>Afrikaans Compound Segmentation</h3>
+                        <ol class="tracks">
+                            <li>Fine-tuned Afro-XLMR and XLMR for compound boundary prediction</li>
+                            <li>Benchmarked pre-trained models against traditional hyphenation algorithms</li>
+                            <li>PyTorch, Hugging Face Transformers, pandas, NumPy</li>
+                        </ol>
+                        <div class="tags"><span>Python</span><span>PyTorch</span><span>Hugging Face</span><span>NLP</span></div>
+                        <a class="quest-link" href="https://github.com/JoshuaPianoGuy/NLP-Reseach--Afrikaans-Compound-Segmentation" target="_blank" rel="noopener">&#9654; view on GitHub</a>
+                    </div>
+                </article>
+
+                <article class="sleeve-card quest">
+                    <div class="sleeve"><canvas data-sleeve="fontaines" data-title="BLOOM" data-seed="5"></canvas><span class="vinyl" aria-hidden="true"></span></div>
+                    <div class="sleeve-body">
+                        <p class="quest-meta"><span class="badge b-green">CAPSTONE</span> 3rd year CS capstone project</p>
                         <h3>Bloom Labelling Assistant</h3>
-                        <p>Capstone Project: Local web application that classifies exams according to Bloom's taxonomy.</p>
-                        <ul>
-                            <li>Integrated Bloominizer language model (fine-tuned BERT) for question classification</li>
-                            <li>Implemented and refined the language model component, improving prompt design and output parsing for greater accuracy</li>
-                            <li>Developed a question parsing pipeline to extract linguistic cues and support precise Bloom-level predictions</li>
-                            <li>Assisted with front-end debugging and integration to ensure smooth interaction between the interface and model backend</li>
-                            <li>Collaborated on testing and iterative refinement using real question datasets to enhance performance and user experience</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">Natural Language Processing</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">Front-End Debugging</span>
-                            <span class="tag">Prompt Engineering</span>
-                            <span class="tag">Educational Technology</span>
-                        </div>
-                        <p class="github-link" style="cursor: default;">Private repository (available upon request)</p>
+                        <ol class="tracks">
+                            <li>Full-stack web app to upload, extract and classify exam questions by Bloom's taxonomy</li>
+                            <li>Integrated and refined Bloominizer (fine-tuned BERT): prompt design and output parsing</li>
+                            <li>Question-parsing pipeline that pulls out linguistic cues for sharper predictions</li>
+                        </ol>
+                        <div class="tags"><span>Python</span><span>NLP</span><span>Prompt Eng.</span><span>EdTech</span></div>
+                        <span class="quest-link muted">private repo &middot; available on request</span>
+                    </div>
+                </article>
+
+                <article class="sleeve-card quest">
+                    <div class="sleeve"><canvas data-sleeve="strokes" data-title="packets" data-seed="9"></canvas><span class="vinyl" aria-hidden="true"></span></div>
+                    <div class="sleeve-body">
+                        <p class="quest-meta"><span class="badge b-bone">CO-OP</span> Computer Networks project</p>
+                        <h3>Peer-to-Peer File Transfer</h3>
+                        <ol class="tracks">
+                            <li>Responsible for the backend file-transfer logic</li>
+                            <li>Binary file chunking, verification and reassembly</li>
+                            <li>TCP connections for reliable delivery</li>
+                        </ol>
+                        <div class="tags"><span>Python</span><span>TCP/IP</span><span>Networking</span><span>Backend</span></div>
+                        <span class="quest-link muted">private repo &middot; available on request</span>
+                    </div>
+                </article>
+
+                <article class="sleeve-card quest">
+                    <div class="sleeve"><canvas data-sleeve="pixel" data-title="SANDPILE" data-seed="2"></canvas><span class="vinyl" aria-hidden="true"></span></div>
+                    <div class="sleeve-body">
+                        <p class="quest-meta"><span class="badge b-pink">SPEEDRUN</span> Parallel computing</p>
+                        <h3>Parallel Abelian Sandpile</h3>
+                        <ol class="tracks">
+                            <li>Turned a sequential sandpile simulation into a multi-threaded one</li>
+                            <li>Benchmarked against the sequential version to find the grid sizes where parallelism pays off</li>
+                        </ol>
+                        <div class="tags"><span>Java</span><span>Multithreading</span><span>Image Processing</span></div>
+                        <span class="quest-link muted">private repo &middot; available on request</span>
+                    </div>
+                </article>
+
+                <article class="sleeve-card quest">
+                    <div class="sleeve"><canvas data-sleeve="smiths" data-title="check in" data-seed="4"></canvas><span class="vinyl" aria-hidden="true"></span></div>
+                    <div class="sleeve-body">
+                        <p class="quest-meta"><span class="badge b-green">CRAFTING</span> Information Systems project</p>
+                        <h3>Hotel Booking System</h3>
+                        <ol class="tracks">
+                            <li>Full-stack booking system built on a three-tier architecture (presentation, business, data)</li>
+                            <li>Focused on backend booking logic and report generation</li>
+                            <li>Email notifications for bookings</li>
+                        </ol>
+                        <div class="tags"><span>C#</span><span>SQL</span><span>Backend</span><span>Email</span></div>
+                        <span class="quest-link muted">private repo &middot; available on request</span>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="sub-head">&#9656; side quests</h3>
+            <div class="side-quests">
+                <div class="side-q">
+                    <span class="sq-lvl">LV.2</span>
+                    <div><b>Extended Dijkstra</b><p>Shortest paths for a taxi service, with extra real-world parameters like road blockages.</p><small>Java &middot; graph algorithms &middot; private repo</small></div>
+                </div>
+                <div class="side-q">
+                    <span class="sq-lvl">LV.4</span>
+                    <div><b>Reproducing Evolutionary Suicide</b><p>Group ALife project (CSC4044Z): getting populations to adapt themselves into extinction in Life Engine.</p><small>JavaScript &middot; ALife &middot; 2026 <a href="https://github.com/Kita-m17/LifeEngine/tree/geoff-main" target="_blank" rel="noopener">GitHub</a></small></div>
+                </div>
+                <div class="side-q">
+                    <span class="sq-lvl">LV.1</span>
+                    <div><b>Hangman</b><p>CLI hangman with one- and two-player modes and an ASCII gallows.</p><small>Java &middot; <a href="https://github.com/JoshuaPianoGuy/HangMan" target="_blank" rel="noopener">GitHub</a></small></div>
+                </div>
+            </div>
+
+            <h3 class="sub-head">&#9656; guild contracts <small>(information systems &amp; business case studies)</small></h3>
+            <div class="contracts">
+                <article class="panel contract">
+                    <p class="quest-meta"><span class="badge b-green">SOCIAL IMPACT</span> IT Project Management capstone</p>
+                    <h4>Waste Management Solution for VillageHealth (NGO)</h4>
+                    <p>Tackled illegal dumping in Vrygrond, Cape Town. Analysed dumping patterns, stakeholder constraints and past interventions, then designed an approach that fit legal, financial and community limits. Pitched it to the NGO founders and an academic panel.</p>
+                    <div class="tags"><span>Project Management</span><span>Requirements Analysis</span><span>Design Thinking</span></div>
+                </article>
+                <article class="panel contract">
+                    <p class="quest-meta"><span class="badge b-cyan">CONSULTING</span> Business process redesign</p>
+                    <h4>Certification Process Redesign for Epi-Use (ERP Consulting Firm)</h4>
+                    <p>Mapped an internal certification process, interviewed technical and managerial stakeholders, researched ERP constraints, and proposed three costed redesigns. Pitched them to the technical manager, covering feasibility and change management.</p>
+                    <div class="tags"><span>BPM</span><span>ERP</span><span>Stakeholder Engagement</span></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============ 03 PRESSING PLANT ============ -->
+        <section id="pressing" class="section">
+            <div class="section-head">
+                <span class="track-no">03</span>
+                <h2 class="chrome">Pressing Plant</h2>
+                <span class="track-sub">an album poster maker</span>
+            </div>
+
+            <article class="sleeve-card quest feature poster-feature">
+                <div class="poster-stage">
+                    <button class="poster-btn" id="posterBtn" type="button" aria-label="Show the next poster">
+                        <canvas id="posterCanvas" role="img" aria-label="Example poster made in the poster maker's layout"></canvas>
+                    </button>
+                    <p class="poster-hint">click the poster to press another one</p>
+                </div>
+                <div class="sleeve-body">
+                    <p class="quest-meta"><span class="badge b-pink">SIDE PROJECT</span> Web tool &middot; 2026</p>
+                    <h3>Album Poster Maker</h3>
+                    <p class="poster-lede">A browser tool for making a matching set of minimalist album prints. Drop in a cover, type the title, artist and tracklist, and it lays out the poster and pulls a colour palette from the cover.</p>
+                    <ol class="tracks">
+                        <li>Five-colour swatches picked from each cover with k-means clustering on a downscaled copy</li>
+                        <li>Tracklists split into however many columns give the largest readable type</li>
+                        <li>Print-ready PDF export with embedded fonts and real, selectable text, or 300 dpi PNG</li>
+                        <li>Any page from A5 to 50 &times; 70 cm, with a warning when a cover is too small to print sharply</li>
+                        <li>Sets are saved in the browser and can be backed up to a single file, covers included</li>
+                    </ol>
+                    <p class="takeaway">The poster on the left is drawn live with the same layout, around made-up albums with covers drawn in code.</p>
+                    <div class="tags"><span>JavaScript</span><span>Canvas</span><span>jsPDF</span><span>k-means</span><span>IndexedDB</span></div>
+                    <a class="quest-link" href="https://github.com/JoshuaPianoGuy/Album-Poster-Maker" target="_blank" rel="noopener">&#9654; view on GitHub</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- ============ 04 ARMS RACE ============ -->
+        <section id="arms-race" class="section">
+            <div class="section-head">
+                <span class="track-no">04</span>
+                <h2 class="chrome">Arms Race</h2>
+                <span class="track-sub">co-evolved chess engines</span>
+            </div>
+
+            <article class="sleeve-card quest feature">
+                <div class="sleeve"><canvas data-sleeve="gambit" data-title="ARMS RACE" data-seed="13"></canvas><span class="vinyl" aria-hidden="true"></span></div>
+                <div class="sleeve-body">
+                    <p class="quest-meta"><span class="badge b-main">IN PROGRESS</span> Personal research project &middot; 2026</p>
+                    <h3>Co-Evolved Chess Engines</h3>
+                    <ol class="tracks">
+                        <li>Two opposing populations, one playing white and one playing black, evolve against each other</li>
+                        <li>Each engine is a neural network with policy and value heads, searching 2&ndash;3 ply ahead</li>
+                        <li>Engines also learn within their lifetime: after every move, their networks are trained by backpropagation against Stockfish's evaluation</li>
+                        <li>Elitism plus neuro-evolution crossover. No self-play, no shared data between lineages, no human games</li>
+                        <li>Moved from Baldwinian to Lamarckian and cultural inheritance: children keep their parents' learned weights and replay buffer</li>
+                    </ol>
+                    <div class="results">
+                        <div><b>540+</b><small>generations in the longest run so far</small></div>
+                        <div><b>2</b><small>populations locked in a white vs black arms race</small></div>
+                        <div><b>2&ndash;3</b><small>ply of lookahead per move</small></div>
+                    </div>
+                    <p class="takeaway">Deeper search and stronger Stockfish labels didn't pay off. The bottleneck is how well each network evaluates a position, so the next runs seed every population with Stockfish-labelled positions from generation 0.</p>
+                    <div class="tags"><span>Python</span><span>Neuro-evolution</span><span>Co-evolution</span><span>Machine learning</span><span>Stockfish</span><span>bulletchess</span></div>
+                    <a class="quest-link" href="https://github.com/JoshuaPianoGuy/Co-evolutionary-Chess-Engines" target="_blank" rel="noopener">&#9654; view on GitHub</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- ============ 05 LAB ============ -->
+        <section id="lab" class="section">
+            <div class="section-head">
+                <span class="track-no">05</span>
+                <h2 class="chrome">The Lab</h2>
+                <span class="track-sub">a tiny Life Engine-style sandbox</span>
+            </div>
+
+            <div class="lab-wrap">
+                <div class="lab-screen">
+                    <canvas id="labSim" aria-label="Artificial life simulation"></canvas>
+                    <div class="lab-hud" aria-live="polite">
+                        <span>POP <b id="statPop">0</b></span>
+                        <span>FOOD <b id="statFood">0</b></span>
+                        <span>MAX GEN <b id="statGen">0</b></span>
+                        <span>TICK <b id="statTick">0</b></span>
                     </div>
                 </div>
-
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Hangman Game</h3>
-                        <p>A command-line interface (CLI) implementation of the classic Hang Man game that allows players to guess words one letter at a time.</p>
-                        <ul>
-                            <li>Supports both single-player and two-player modes</li>
-                            <li>Random word selection from a predefined word list in single-player mode</li>
-                            <li>Custom word input for competitive two-player gameplay</li>
-                            <li>Tracks incorrect guesses and displays remaining attempts</li>
-                            <li>Provides a simple ASCII-based visual representation of the Hang Man</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">Java</span>
-                        </div>
-                        <a href="https://github.com/JoshuaPianoGuy/HangMan" target="_blank" class="github-link">→ View on GitHub</a>
+                <aside class="panel lab-side">
+                    <h3 class="panel-title">/// controls</h3>
+                    <div class="lab-btns">
+                        <button class="btn" id="labPlay">&#10074;&#10074; pause</button>
+                        <button class="btn" id="labReset">&#8634; reset</button>
                     </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="labLearn">
+                        <span class="toggle-ui"></span>
+                        <span>lifetime learning <small>movers steer toward food they sense instead of wandering</small></span>
+                    </label>
+                    <label class="slider">speed
+                        <input type="range" id="labSpeed" min="1" max="8" value="2">
+                    </label>
+                    <h3 class="panel-title mt">/// legend</h3>
+                    <ul class="legend">
+                        <li><i style="background:var(--c-mouth)"></i>mouth: eats food</li>
+                        <li><i style="background:var(--c-prod)"></i>producer: grows food</li>
+                        <li><i style="background:var(--c-move)"></i>mover: walks</li>
+                        <li><i style="background:var(--c-kill)"></i>killer: hurts others</li>
+                        <li><i style="background:var(--c-armor)"></i>armour: blocks killers</li>
+                        <li><i style="background:var(--c-food)"></i>food</li>
+                    </ul>
+                    <p class="lab-note">Organisms reproduce when they've eaten enough, and their bodies mutate along the way. This is a toy version. The real thing runs a 500&times;500 world with predators, caves and a day&ndash;night cycle, where every organism has a neural brain trained by RL. <a href="https://projects.cs.uct.ac.za/honsproj/cgi-bin/view/2026/diegaardt_mackay_rigby.zip/joshua.html" target="_blank" rel="noopener">Read the project &rarr;</a></p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ============ 06 INVENTORY ============ -->
+        <section id="inventory" class="section">
+            <div class="section-head">
+                <span class="track-no">06</span>
+                <h2 class="chrome">Inventory</h2>
+                <span class="track-sub">skills &amp; equipment</span>
+            </div>
+
+            <div class="inv-grid">
+                <div class="inv-bag">
+                    <h3><canvas class="sprite" data-sprite="sword" data-scale="3" aria-hidden="true"></canvas>Languages</h3>
+                    <ul class="slots">
+                        <li>Python</li><li>Java</li><li>C#</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>HTML/CSS</li><li>MIPS Asm</li>
+                    </ul>
                 </div>
-
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Parallel Processing Abelian Sandpile</h3>
-                        <p>Modified the Abelian Sandpile algorithm to add grains of sand in parallel.</p>
-                        <ul>
-                            <li>Modified a sequential algorithm to do parallel processing using multi-threading</li>
-                            <li>Compared parallel version to sequential version to determine the optimal sizes for speedup</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">Java</span>
-                            <span class="tag">Image Processing</span>
-                            <span class="tag">Parallel Programming</span>
-                        </div>
-                        <p class="github-link" style="cursor: default;">Private repository (available upon request)</p>
-                    </div>
+                <div class="inv-bag">
+                    <h3><canvas class="sprite" data-sprite="potion" data-scale="3" aria-hidden="true"></canvas>ML / AI</h3>
+                    <ul class="slots">
+                        <li>PyTorch</li><li>TensorFlow</li><li>HF Transformers</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li>
+                    </ul>
+                </div>
+                <div class="inv-bag">
+                    <h3><canvas class="sprite" data-sprite="shield" data-scale="3" aria-hidden="true"></canvas>Security</h3>
+                    <ul class="slots">
+                        <li>Applied crypto</li><li>Protocol design</li><li>WireGuard</li><li>TLS / PKI</li><li>Network security</li>
+                    </ul>
+                </div>
+                <div class="inv-bag">
+                    <h3><canvas class="sprite" data-sprite="key" data-scale="3" aria-hidden="true"></canvas>Web, APIs &amp; DBs</h3>
+                    <ul class="slots">
+                        <li>REST</li><li>OpenAPI / Swagger</li><li>MySQL</li><li>MS SQL Server</li><li>Stored procs</li>
+                    </ul>
+                </div>
+                <div class="inv-bag">
+                    <h3><canvas class="sprite" data-sprite="scroll" data-scale="3" aria-hidden="true"></canvas>Tools &amp; BI</h3>
+                    <ul class="slots">
+                        <li>Git</li><li>Tableau</li><li>Signavio</li><li>Celonis</li><li>SAP Fiori</li>
+                    </ul>
+                </div>
+                <div class="inv-bag">
+                    <h3><canvas class="sprite" data-sprite="heart" data-scale="3" aria-hidden="true"></canvas>Passives</h3>
+                    <ul class="slots">
+                        <li>Mentorship</li><li>Leadership</li><li>Teaching</li><li>Problem-solving</li><li>Communication</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <section id = "projects">
-            <h2>Information Systems & Business Case Studies</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Waste Management Solution for NGO</h3>
-                        <p>IT Project Management capstone project focused on reducing illegal dumping in the Vrygrond community in Cape Town in collaboration with VillageHealth.</p>
-                        <ul>
-                            <li>Analysed illegal dumping patterns, stakeholder constraints, and outcomes of previous intervention attempts</li>
-                            <li>Designed a feasible waste management approach under legal, financial, and community constraints</li>
-                            <li>Incorporated existing legislation and community-driven reporting to improve sustainability and adoption</li>
-                            <li>Pitched the solution to NGO founders and an academic panel, justifying design trade-offs and expected impact</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">Project Management</span>
-                            <span class="tag">Requirements Elicitation</span>
-                            <span class="tag">Design Thinking</span>
-                            <span class="tag">Social Impact</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Business Process Redesign for ERP consulting firm</h3>
-                        <p>Business process analysis and redesign project conducted for Epi-Use, focusing on improving an internal certification process.</p>
-                        <ul>
-                           <li>Analysed the existing certification process and identified inefficiencies, bottlenecks, and system misalignment</li>
-                            <li>Conducted stakeholder interviews across technical and managerial roles to gather requirements</li>
-                            <li>Researched ERP system constraints and industry best practices to inform redesign options</li>
-                            <li>Proposed and justified three alternative process redesigns within technical and financial constraints</li>
-                            <li>Pitched recommendations to the technical manager, addressing feasibility and change management concerns</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">Business Process Management</span>
-                            <span class="tag">ERP Systems</span>
-                            <span class="tag">Requirements Analysis</span>
-                            <span class="tag">Stakeholder Communication</span>
-                            <span class="tag">Process Redesign</span>
-                        </div>
-                    </div>
-                </div>
+        <!-- ============ 07 SAVE POINTS ============ -->
+        <section id="saves" class="section">
+            <div class="section-head">
+                <span class="track-no">07</span>
+                <h2 class="chrome">Save Points</h2>
+                <span class="track-sub">experience</span>
             </div>
+
+            <ol class="saves">
+                <li class="save">
+                    <div class="save-slot">SLOT 05</div>
+                    <div class="save-body panel">
+                        <h3>Winter Software Developer Intern</h3>
+                        <p class="save-where">Electrum Software &middot; Cape Town &middot; Jun&ndash;Jul 2026</p>
+                        <ul class="plain">
+                            <li>Built a feature end-to-end: a Java REST endpoint backed by a stored procedure, surfaced through a TypeScript front-end control</li>
+                            <li>Specified the API code-first in annotated Java, generating the OpenAPI <code>swagger.yml</code> from source</li>
+                            <li>Worked across MySQL and MS SQL Server, adapting stored-procedure logic between dialects</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="save">
+                    <div class="save-slot">SLOT 04</div>
+                    <div class="save-body panel">
+                        <h3>Computer Science Tutor</h3>
+                        <p class="save-where">UCT &middot; Feb &ndash; Nov 2026</p>
+                        <ul class="plain">
+                            <li>Third-year courses: Computer Networks &amp; Operating Systems (CSC3002F), Advanced Software Development &amp; Theory of Algorithms (CSC3003S) and AI Systems (CSC3044S)</li>
+                            <li>Marking, test invigilation and course assistance</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="save">
+                    <div class="save-slot">SLOT 03</div>
+                    <div class="save-body panel">
+                        <h3>Information Systems Tutor</h3>
+                        <p class="save-where">UCT &middot; Feb 2025 &ndash; Nov 2026</p>
+                        <ul class="plain">
+                            <li>Second-year Systems Analysis and Systems Design &amp; Development (INF2009F, INF2011S)</li>
+                            <li>Guided second-year students through their software development project; marked exercises, workshops and exams</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="save">
+                    <div class="save-slot">SLOT 02</div>
+                    <div class="save-body panel">
+                        <h3>Computer Science Tutor</h3>
+                        <p class="save-where">UCT &middot; Feb &ndash; Nov 2024</p>
+                        <ul class="plain">
+                            <li>First-year Introductory Programming (CSC1015F, CSC1016S): assignment help, invigilation, marking</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="save">
+                    <div class="save-slot">SLOT 01</div>
+                    <div class="save-body panel">
+                        <h3>Senior Mentor</h3>
+                        <p class="save-where">Rochester House, UCT &middot; 2024</p>
+                        <ul class="plain">
+                            <li>Guided the mentors who support first-year students, both personally and academically</li>
+                            <li>Awarded UCT Plus Gold (60 hours) for residence mentorship</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
         </section>
 
-        <section id="skills">
-            <h2>Skills</h2>
-            <div class="skills-section">
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Programming Languages</h3>
-                        <ul>
-                            <li><i class="fa-brands fa-python"></i> Python</li>
-                            <li><i class="fa-brands fa-java"></i> Java</li>
-                            <li><i class="fa-brands fa-microsoft"></i> C#</li>
-                            <li><i class="fa-solid fa-microchip"></i> MIPS Assembly</li>
-                            <li><i class="fa-brands fa-html5"></i> HTML & CSS</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Machine Learning</h3>
-                        <ul>
-                            <li>PyTorch</li>
-                            <li>Hugging Face Transformers</li>
-                            <li>pandas & numpy</li>
-                            <li>scikit-learn</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Data & Databases</h3>
-                        <ul>
-                            <li>SQL</li>
-                            <li>Microsoft SQL Server</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Business Intelligence & Business Processes</h3>
-                        <ul>
-                            <li>Tableau & Tableau Prep</li>
-                            <li>Data Visualization</li>
-                            <li>Data Analysis</li>
-                            <li>Signavio</li>
-                            <li>SAP Fiori</li>
-                            <li>Celonis</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Soft Skills</h3>
-                        <ul>
-                            <li>Leadership & Mentorship</li>
-                            <li>Problem-solving</li>
-                            <li>Team Collaboration</li>
-                            <li>Communication</li>
-                            <li>Adaptability</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
+    </main>
 
-<section id="experience">
-    <h2>Experience</h2>
-    <div class="timeline">
-
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-                <h3>Computer Science Tutor</h3>
-                <p><strong>UCT | Feb 2026 - Present</strong></p>
-                <ul>
-                    <li>Tutor for third year Computer Networks and Operating Systems Course (CSC3002F).</li>
-                    <li>Mark student assignments, mark tests and invigilate tests.</li>
-                </ul>
-            </div>
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <p class="continue">CONTINUE? <span id="countdown">9</span></p>
+        <div class="footer-links">
+            <a href="mailto:joshuadiegaardt70@gmail.com">email</a> &middot;
+            <a href="https://github.com/JoshuaPianoGuy" target="_blank" rel="noopener">github</a> &middot;
+            <a href="https://www.linkedin.com/in/joshua-diegaardt-3092b9301/" target="_blank" rel="noopener">linkedin</a> &middot;
+            <a href="#top">&#9650; back to title</a>
         </div>
-
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-                <h3>Information Systems Tutor</h3>
-                <p><strong>UCT | Feb 2026 - Present</strong></p>
-                <ul>
-                    <li>Tutor for second year Systems Analysis course (INF2009F).</li>
-                    <li>Mark student exercises, workshops and exams while providing course assistance.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-                <h3>Information Systems Tutor</h3>
-                <p><strong>UCT | Feb 2025 - Present</strong></p>
-                <ul>
-                    <li>Tutor for second year Systems Analysis and Systems Design & Development courses (INF2009F & INF2011S).</li>
-                    <li>Mark student exercises, workshops and exams while providing course assistance.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-                <h3>Computer Science Tutor</h3>
-                <p><strong>UCT | Feb 2024 - Nov 2024</strong></p>
-                <ul>
-                    <li>Tutored first-year Computer Science students in Introductory Programming courses (CSC1015F & CSC1016S).</li>
-                    <li>Assisted with assignments, invigilated tests, and did marking.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-                <h3>Senior Mentor & Team Leader</h3>
-                <p><strong>UCT | 2024 - 2025</strong></p>
-                <ul>
-                    <li>Senior Mentor at UCT Residence Rochester House and Team Leader for INF3011F IT Project Management course.</li>
-                    <li>Awarded UCT Plus Gold 60 hours for residence mentorship.</li>
-                </ul>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-    <footer>
-        <p>&copy; 2026 Joshua Diegaardt | Cape Town, South Africa</p>
+        <p class="credits">&copy; 2026 Joshua Diegaardt &middot; Cape Town, South Africa</p>
+        <p class="secret-hint">&uarr;&uarr;&darr;&darr;&larr;&rarr;&larr;&rarr; B A</p>
     </footer>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script src="life.js"></script>
+    <script src="script.js"></script>
 </body>
-</html
+</html>
