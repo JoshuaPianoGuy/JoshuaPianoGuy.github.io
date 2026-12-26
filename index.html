@@ -350,17 +350,18 @@
                     <h3>Co-Evolved Chess Engines</h3>
                     <ol class="tracks">
                         <li>Two opposing populations, one playing white and one playing black, evolve against each other</li>
-                        <li>Each engine is a neural network with policy and value heads, searching 2&ndash;3 ply ahead</li>
-                        <li>Engines also learn within their lifetime: after every move, their networks are trained by backpropagation against Stockfish's evaluation</li>
-                        <li>Elitism plus neuro-evolution crossover. No self-play, no shared data between lineages, no human games</li>
-                        <li>Moved from Baldwinian to Lamarckian and cultural inheritance: children keep their parents' learned weights and replay buffer</li>
+                        <li>Each engine is a small neural network with policy and value heads, guiding an alpha-beta search</li>
+                        <li>Engines also learn within their lifetime: after every move, their networks are trained by backpropagation on Stockfish's evaluation and move rankings</li>
+                        <li>Island populations with elitism, mutation and neuron-level crossover. Fitness comes only from game results, with no human games</li>
+                        <li>Moved from Baldwinian to Lamarckian inheritance: children keep their parents' learned weights and replay buffers</li>
                     </ol>
                     <div class="results">
-                        <div><b>540+</b><small>generations in the longest run so far</small></div>
+                        <div><b>~1900</b><small>estimated Elo at 6-ply search, measured against Stockfish levels</small></div>
+                        <div><b>930+</b><small>generations in the longest lineage</small></div>
                         <div><b>2</b><small>populations locked in a white vs black arms race</small></div>
-                        <div><b>2&ndash;3</b><small>ply of lookahead per move</small></div>
                     </div>
-                    <p class="takeaway">Deeper search and stronger Stockfish labels didn't pay off. The bottleneck is how well each network evaluates a position, so the next runs seed every population with Stockfish-labelled positions from generation 0.</p>
+                    <p class="takeaway">Evolution alone plateaued because it wasn't making full use of its own data. Periodically retraining a network on every stored position and putting it back into the population broke the plateau, adding about 115 Elo. Wider networks and stronger Stockfish labels didn't help.</p>
+
                     <div class="tags"><span>Python</span><span>Neuro-evolution</span><span>Co-evolution</span><span>Machine learning</span><span>Stockfish</span><span>bulletchess</span></div>
                     <a class="quest-link" href="https://github.com/JoshuaPianoGuy/Co-evolutionary-Chess-Engines" target="_blank" rel="noopener">&#9654; view on GitHub</a>
                 </div>
