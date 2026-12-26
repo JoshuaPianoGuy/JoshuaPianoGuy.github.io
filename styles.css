@@ -164,9 +164,11 @@ code { font-family: var(--f-pixel); font-size: 1.1em; color: var(--green); }
 .deg { display: grid; grid-template-columns: 10.5rem 1fr; align-items: center; gap: .8rem; padding-left: .7rem; border-left: 4px solid; }
 .deg-now { border-color: var(--green); }
 .deg-done { border-color: var(--cyan); }
+.deg-after {border-color: var(--red);}
 .deg-tag { font-family: var(--f-pixel); font-size: 1.15rem; line-height: 1.2; padding: 0 .45rem; white-space: nowrap; color: var(--bg); width: fit-content; letter-spacing: .04em; }
 .deg-now .deg-tag { background: var(--green); }
 .deg-done .deg-tag { background: var(--cyan); }
+.deg-after .deg-tag {background: var(--red);}
 .deg-name { font-size: 1.1rem; line-height: 1.3; }
 .deg-now .deg-name { font-weight: 700; }
 .deg-name small { display: inline-block; font-family: var(--f-pixel); font-size: 1.05rem; color: var(--pink); margin-left: .3rem; }
